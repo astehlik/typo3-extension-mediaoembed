@@ -25,14 +25,8 @@ class ContentCreationCest
         $I->click('typo3-backend-new-content-element-wizard-button');
 
         $modalDialog->canSeeDialog();
-        $I->executeJS(
-            'document.querySelector(\'typo3-backend-new-record-wizard\').shadowRoot'
-            . '.querySelector(\'button[data-identifier="special"]\').click()',
-        );
-        $I->executeJS(
-            'document.querySelector(\'typo3-backend-new-record-wizard\').shadowRoot'
-            . '.querySelector(\'button[data-identifier="special_mediaoembed_oembedmediarenderer"]\').click()',
-        );
+        $this->clickWizardButton($I, 'special');
+        $this->clickWizardButton($I, 'special_mediaoembed_oembedmediarenderer');
 
         $I->switchToContentFrame();
 
@@ -52,5 +46,12 @@ class ContentCreationCest
 
         $I->seeInField($headerInputSelector, 'Testheader');
         $I->seeInField($urlInputSelector, 'https://www.youtube.com/watch?v=83lw-UQFQBo');
+    }
+
+    private function clickWizardButton(BackendTester $I, string $identifier): void
+    {
+        $button = 'typo3-backend-new-record-wizard button[data-identifier="' . $identifier . '"]';
+        $I->waitForElement($button);
+        $I->click($button);
     }
 }
